@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b14">
+    <meta name="description" content="Neon Arena gaming dashboard">
+    <title>Neon Arena | Play Beyond</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Neon Arena home">
+            <span class="brand-mark">N</span><span>NEON<span class="brand-light">ARENA</span></span>
+        </a>
+        <div class="side-label">MENU</div>
+        <nav class="side-nav" aria-label="Main navigation">
+            <a class="nav-item active" href="#"><span>▦</span> Discover</a>
+            <a class="nav-item" href="#library"><span>▣</span> My Library <i>4</i></a>
+            <a class="nav-item" href="#tournaments"><span>♜</span> Tournaments</a>
+            <a class="nav-item" href="#community"><span>◎</span> Community</a>
+        </nav>
+        <div class="side-label side-label-gap">YOUR COLLECTION</div>
+        <div class="collection">
+            <div class="collection-art art-purple">C</div><span>Cyber Strike</span>
+        </div>
+        <div class="collection">
+            <div class="collection-art art-orange">R</div><span>Realm of Valor</span>
+        </div>
+        <div class="collection">
+            <div class="collection-art art-blue">N</div><span>Neon Drift</span>
+        </div>
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Level up your play</strong>
+                <p>Unlock your next gaming era.</p>
+                <button class="upgrade-button" id="upgradeBtn">Explore Pro <span>↗</span></button>
+            </div>
+            <div class="profile-mini">
+                <div class="avatar">PX</div>
+                <div><strong>Player X</strong><small>Level 24 · Explorer</small></div>
+                <span class="more">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="mobile-brand"><span class="brand-mark">N</span> NEON ARENA</div>
+            <div class="breadcrumb">Discover <span>/</span> <b>Explore games</b></div>
+            <div class="top-actions">
+                <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games"><kbd>⌘ K</kbd></label>
+                <button class="icon-button" aria-label="Notifications">♧<em></em></button>
+                <div class="top-avatar">PX</div>
+            </div>
+        </header>
+
+        <section class="welcome-row">
+            <div><p class="eyebrow">THURSDAY, PLAYER</p><h1>Ready for your next <span>adventure?</span></h1><p class="subheading">Discover worlds. Challenge limits. Make every session legendary.</p></div>
+            <div class="online-pill"><span></span> 2,481 players online</div>
+        </section>
+
+        <section class="hero-card">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-tag"><span>✦</span> EDITOR'S PICK <span class="tag-line"></span> SEASON 08</div>
+                <h2>ENTER THE<br><span>UNKNOWN</span></h2>
+                <p>Every legend starts somewhere. Your next one starts here.</p>
+                <div class="hero-buttons"><button class="primary-button" id="heroPlay">Explore game <span>↗</span></button><button class="ghost-button" id="trailerBtn">▷ &nbsp; Watch trailer</button></div>
+                <div class="hero-meta"><span>◈ &nbsp; ACTION RPG</span><span>★ &nbsp; 4.9/5 RATING</span><span>♧ &nbsp; MULTIPLAYER</span></div>
+            </div>
+            <div class="hero-art">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="planet"><div class="planet-glow"></div><div class="planet-crater crater-one"></div><div class="planet-crater crater-two"></div></div>
+                <div class="floating-cube cube-one"></div><div class="floating-cube cube-two"></div>
+                <div class="art-caption">A NEW WORLD<br><b>AWAITS YOU</b></div>
+            </div>
+            <div class="hero-pagination"><span class="selected"></span><span></span><span></span></div>
+        </section>
+
+        <section class="stats-row" aria-label="Player statistics">
+            <div class="stat-card"><span class="stat-icon purple">◈</span><div><small>GAMES PLAYED</small><strong>128</strong><em>+12 this week</em></div></div>
+            <div class="stat-card"><span class="stat-icon cyan">♜</span><div><small>HOURS PLAYED</small><strong>346<span>h</span></strong><em>+8.5% this month</em></div></div>
+            <div class="stat-card"><span class="stat-icon pink">✧</span><div><small>ACHIEVEMENTS</small><strong>64<span>/90</span></strong><em>12 left to unlock</em></div></div>
+            <div class="stat-card"><span class="stat-icon yellow">♛</span><div><small>GLOBAL RANK</small><strong>#2,408</strong><em>Top 8% of players</em></div></div>
+        </section>
+
+        <section class="games-section" id="library">
+            <div class="section-heading"><div><p class="eyebrow">PICK YOUR NEXT QUEST</p><h2>Trending <span>games</span></h2></div><a href="#library" class="view-all">View all games <span>→</span></a></div>
+            <div class="filter-row" id="filters">
+                <button class="filter active" data-filter="all">All games <span>08</span></button>
+                <button class="filter" data-filter="action">Action</button>
+                <button class="filter" data-filter="adventure">Adventure</button>
+                <button class="filter" data-filter="racing">Racing</button>
+                <button class="filter" data-filter="strategy">Strategy</button>
+            </div>
+            <div class="game-grid" id="gameGrid">
+                <article class="game-card" data-category="action" data-name="Cyber Strike">
+                    <div class="game-cover cover-cyber"><span class="cover-label">NEW SEASON</span><div class="cover-symbol">⌁</div><div class="cover-title">CYBER<br>STRIKE</div></div>
+                    <div class="game-info"><div><h3>Cyber Strike</h3><p>Action · Multiplayer</p></div><span class="rating">★ 4.9</span></div>
+                    <div class="game-footer"><span><i class="dot green"></i> 12.4k playing</span><button class="play-small" aria-label="Launch Cyber Strike">↗</button></div>
+                </article>
+                <article class="game-card" data-category="adventure" data-name="Realm of Valor">
+                    <div class="game-cover cover-realm"><span class="cover-label">POPULAR</span><div class="cover-symbol">✧</div><div class="cover-title">REALM<br>OF VALOR</div></div>
+                    <div class="game-info"><div><h3>Realm of Valor</h3><p>Adventure · RPG</p></div><span class="rating">★ 4.8</span></div>
+                    <div class="game-footer"><span><i class="dot green"></i> 8.2k playing</span><button class="play-small" aria-label="Launch Realm of Valor">↗</button></div>
+                </article>
+                <article class="game-card" data-category="racing" data-name="Neon Drift">
+                    <div class="game-cover cover-drift"><span class="cover-label">HOT</span><div class="cover-symbol">⌁</div><div class="cover-title">NEON<br>DRIFT</div></div>
+                    <div class="game-info"><div><h3>Neon Drift</h3><p>Racing · Arcade</p></div><span class="rating">★ 4.7</span></div>
+                    <div class="game-footer"><span><i class="dot green"></i> 6.8k playing</span><button class="play-small" aria-label="Launch Neon Drift">↗</button></div>
+                </article>
+                <article class="game-card" data-category="strategy" data-name="Iron Dominion">
+                    <div class="game-cover cover-iron"><span class="cover-label">TRENDING</span><div class="cover-symbol">♜</div><div class="cover-title">IRON<br>DOMINION</div></div>
+                    <div class="game-info"><div><h3>Iron Dominion</h3><p>Strategy · Tactics</p></div><span class="rating">★ 4.8</span></div>
+                    <div class="game-footer"><span><i class="dot green"></i> 4.1k playing</span><button class="play-small" aria-label="Launch Iron Dominion">↗</button></div>
+                </article>
+            </div>
+            <p class="empty-state" id="emptyState" hidden>No games match your search. Try another title or category.</p>
+        </section>
+        <footer class="footer"><span>© 2026 NEON ARENA</span><span>BUILT FOR THE NEXT LEVEL <b>✦</b></span></footer>
+    </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
