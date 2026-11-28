@@ -14,11 +14,15 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
-        stage('Delete cache') {
-            steps {
-                sh 'sudo docker rmi -f $(sudo docker images -aq)'
-            }
-        }
+        stage('Docker Cleanup') {
+    steps {
+        sh '''
+            docker rm -f $(docker ps -aq) 2>/dev/null || true
+            docker images -aq | xargs -r docker rmi -f
+        '''
+    }
+}
+        
         stage('Docker-image') {
             steps {
                 sh 'docker build -t neon-game:v1 .'
