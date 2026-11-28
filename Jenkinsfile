@@ -16,7 +16,7 @@ pipeline {
         }
         stage('Delete cache') {
             steps {
-                sh 'docker prune image -a -f'
+                sh 'sudo docker rmi -f $(sudo docker images -aq)'
             }
         }
         stage('Docker-image') {
