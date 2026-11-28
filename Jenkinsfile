@@ -16,7 +16,7 @@ pipeline {
         }
         stage('Docker-image') {
             steps {
-                sh 'docker build -t neon-game:v1 .'
+                sh 'sudo docker build -t neon-game:v1 .'
             }
         }
     }
