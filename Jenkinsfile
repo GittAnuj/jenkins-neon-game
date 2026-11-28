@@ -14,5 +14,10 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
+        stage('Docker-image') {
+            steps {
+                sh 'docker build -t neon-game:v1 .'
+            }
+        }
     }
 }
