@@ -14,9 +14,19 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
+        stage('Delete cache') {
+            steps {
+                sh 'docker prune image -a -f'
+            }
+        }
         stage('Docker-image') {
             steps {
                 sh 'docker build -t neon-game:v1 .'
+            }
+        }
+                stage('Docker-conatiner') {
+            steps {
+                sh 'docker run -it --name neon-game-conatiner -p 8050:8080 neon-game:v1 '
             }
         }
     }
