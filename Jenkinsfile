@@ -9,5 +9,10 @@ pipeline {
                     url: 'https://github.com/sarangi369/jenkins-neon-game.git'
             }
         }
+        stage('Checkout') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
     }
 }
