@@ -17,22 +17,21 @@ pipeline {
             }
         }
         stage('Docker Cleanup') {
-    steps {
-        sh '''
-            docker rm -f $(docker ps -aq) 2>/dev/null || true
-            docker images -aq | xargs -r docker rmi -f
-        '''
-    }
-}
-        
+            steps {
+                sh '''
+                    docker rm -f neon-game-container 2>/dev/null || true
+                    docker rmi -f neon-game:v1 2>/dev/null || true
+                '''
+            }
+        }
         stage('Docker-image') {
             steps {
                 sh 'docker build -t neon-game:v1 .'
             }
         }
-                stage('Docker-conatiner') {
+        stage('Docker-conatiner') {
             steps {
-                sh 'docker run -it --name neon-game-conatiner -p 8050:8080 neon-game:v1 '
+                sh 'docker run -d --name neon-game-container -p 8050:8080 neon-game:v1'
             }
         }
     }
