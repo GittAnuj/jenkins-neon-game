@@ -1,5 +1,5 @@
 pipeline {
-    agent { label 'worker' }
+    agent { label 'worker01' }
 
     environment {
         IMAGE_NAME = "neon-game-app"
