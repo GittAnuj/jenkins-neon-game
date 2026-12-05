@@ -35,7 +35,7 @@ pipeline {
                         groupId: 'com.exam',
                         version: '1.0-SNAPSHOT',
                         repository: 'maven-snapshots',
-                        credentialsId: 'nexus-creds',
+                        credentialsId: 'nexus-cred',
                         artifacts: [
                             [
                                 artifactId: 'jenkins-neon-game',
